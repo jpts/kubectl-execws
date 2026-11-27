@@ -89,7 +89,11 @@ var rootCmd = &cobra.Command{
 			if err != nil {
 				return err
 			}
-
+		} else if s.opts.proxyExec {
+			req, err = s.prepProxyExec()
+			if err != nil {
+				return err
+			}
 		} else {
 			req, err = s.prepExec()
 			if err != nil {
@@ -171,6 +175,7 @@ func init() {
 	rootCmd.Flags().BoolVar(&cliopts.noSanityCheck, "no-sanity-check", false, "Don't make preflight request to ensure pod exists")
 	rootCmd.Flags().BoolVar(&cliopts.directExec, "node-direct-exec", false, "Partially bypass the API server, by using the kubelet API")
 	rootCmd.Flags().StringVar(&cliopts.directExecNodeIp, "node-direct-exec-ip", "", "Node IP to use with direct-exec feature")
+	rootCmd.Flags().BoolVar(&cliopts.proxyExec, "proxy-direct-exec", false, "")
 
 	rootCmd.AddCommand(completionCmd)
 	//rootCmd.AddCommand(versionCmd)

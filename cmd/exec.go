@@ -32,6 +32,7 @@ type Options struct {
 	noTLSVerify      bool
 	directExec       bool
 	directExecNodeIp string
+	proxyExec		 bool
 	Loglevel         int
 	Impersonate      string
 	Context          string
